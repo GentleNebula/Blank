@@ -1,0 +1,433 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-16">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abby's Birthday Gift 💜🖤</title>
+</head>
+
+   
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #301050, #100018 70%);
+        color: #f3ddff;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    .container {
+        padding: 90px 20px 50px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #e9b8ff;
+        font-size: clamp(2rem, 8vw, 4rem);
+        text-shadow: 0 0 20px #b44dff;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h2 {
+
+        color: #c084fc;
+        font-size: 1.5rem;
+        margin-top: 20px;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h3{
+        color: mintcream;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: larger;
+    } 
+    
+    h4{
+        color: mintcream;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: medium large;
+    }
+
+    p{
+        color: lavender;
+
+    }
+
+    a{
+        color: #f3ddff;
+        font-style: italic;
+
+    }
+
+    .subtitle {
+        color: #d8b4fe;
+        font-size: 1.2rem;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(216,180,254,0.3);
+        border-radius: 20px;
+        max-width: 550px;
+        margin: 30px auto;
+        padding: 30px 20px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 30px rgba(168,85,247,0.15);
+    }
+
+    button {
+        background: linear-gradient(135deg, #a855f7, #6b21a8);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        padding: 15px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 0 20px #9333ea55;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 25px #c084fc;
+    }
+
+    #message {
+        display: none;
+        margin-top: 25px;
+        line-height: 1.8;
+        color: #ead5ff;
+        animation: fadeIn 1s;
+    }
+
+    .star {
+        position: fixed;
+        color: #f9d5ff;
+        pointer-events: visibleFill;
+        animation: float 3600s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) rotate(360deg);
+            opacity: .5;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: .5; transform: translateY(15px); }
+        to { opacity: 20; transform: translateY(0); }
+    }
+
+    .footer {
+        margin-top: 40px;
+        color: #a78bfa;
+        font-size: 13px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday Abby! 💜</h1>
+
+    <p class="subtitle">A little something just for you...</p>
+
+    <div class="card">
+
+        <p>You've officially unlocked a birthday surprise.</p>  
+
+
+        <button onclick="reveal(); shootConfetti(shootConfetti);">
+    Open your surprise ✨
+</button>
+
+        <div id="message">
+            <h2>🎂 Happy Birthday! 🎂</h2>
+
+            <p>
+              Wishing you a day filled with love, laughter, and all the things that make you happiest. <br> May this year bring you endless joy and wonderful memories. <br> You deserve all the happiness in the world!<br> As you turn 15, I pray that your dreams take flight and your heart is always light. <br> Keep shining bright, Abby! 💜
+            </p>
+
+            <h3 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;">Numbers 6:24-26</h3>
+
+            <a>"The Lord bless you and keep you; the Lord make his face to shine upon you and be gracious to you; the Lord lift up his face to you and give you peace."</a>
+            <br>
+
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTVtYzNyODRueDBkZWVrN3JmbW8xbG9nYW5hYWV6cWcweXUyNHc0OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Be9nOh8wsow8Kvt8Jx/giphy.gif" alt="Snoop Dogg" style="width: 100%; max-width: 300px; border-radius: 15px; margin-top: 20px;">
+
+            <h2>Have an amazing birthday! 💜</h2>
+            <h4> And also... !</h4> <img src="" alt="6  7 ">
+            
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with 💜 and a little bit of code.
+    </div>
+
+
+</div>
+
+<script>
+    function reveal() {
+        document.getElementById("message").style.display = "block";
+        document.querySelector("button").textContent = "Surprise unlocked! 🎉";
+        document.querySelector("button").disabled = true;
+    }
+
+    function createStar() {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.textContent = "💜";
+
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.fontSize = (Math.random() * 20 + 10) + "px";
+        star.style.animationDuration = (Math.random() * 5 + 4) + "s";
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 10000);
+    }
+
+    setInterval(createStar, 400);
+</script>
+
+</body>
+</html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abby's Birthday Gift 💜🖤</title>
+</head>
+
+   
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #301050, #100018 70%);
+        color: #f3ddff;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    .container {
+        padding: 90px 20px 50px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #e9b8ff;
+        font-size: clamp(2rem, 8vw, 4rem);
+        text-shadow: 0 0 20px #b44dff;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h2 {
+
+        color: #c084fc;
+        font-size: 1.5rem;
+        margin-top: 20px;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h3{
+        color: mintcream;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: larger;
+    } 
+    
+    h4{
+        color: mintcream;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: medium large;
+    }
+
+    p{
+        color: lavender;
+
+    }
+
+    a{
+        color: #f3ddff;
+        font-style: italic;
+
+    }
+
+    .subtitle {
+        color: #d8b4fe;
+        font-size: 1.2rem;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(216,180,254,0.3);
+        border-radius: 20px;
+        max-width: 550px;
+        margin: 30px auto;
+        padding: 30px 20px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 30px rgba(168,85,247,0.15);
+    }
+
+    button {
+        background: linear-gradient(135deg, #a855f7, #6b21a8);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        padding: 15px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 0 20px #9333ea55;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 25px #c084fc;
+    }
+
+    #message {
+        display: none;
+        margin-top: 25px;
+        line-height: 1.8;
+        color: #ead5ff;
+        animation: fadeIn 1s;
+    }
+
+    .star {
+        position: fixed;
+        color: #f9d5ff;
+        pointer-events: visibleFill;
+        animation: float 3600s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) rotate(360deg);
+            opacity: .5;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: .5; transform: translateY(15px); }
+        to { opacity: 20; transform: translateY(0); }
+    }
+
+    .footer {
+        margin-top: 40px;
+        color: #a78bfa;
+        font-size: 13px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday Abby! 💜</h1>
+
+    <p class="subtitle">A little something just for you...</p>
+
+    <div class="card">
+
+        <p>You've officially unlocked a birthday surprise.</p>  
+
+
+        <button onclick="reveal(); shootConfetti(shootConfetti);">
+    Open your surprise ✨
+</button>
+
+        <div id="message">
+            <h2>🎂 Happy Birthday! 🎂</h2>
+
+            <p>
+              Wishing you a day filled with love, laughter, and all the things that make you happiest. <br> May this year bring you endless joy and wonderful memories. <br> You deserve all the happiness in the world!<br> As you turn 15, I pray that your dreams take flight and your heart is always light. <br> Keep shining bright, Abby! 💜
+            </p>
+
+            <h3 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;">Numbers 6:24-26</h3>
+
+            <a>"The Lord bless you and keep you; the Lord make his face to shine upon you and be gracious to you; the Lord lift up his face to you and give you peace."</a>
+            <br>
+
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTVtYzNyODRueDBkZWVrN3JmbW8xbG9nYW5hYWV6cWcweXUyNHc0OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Be9nOh8wsow8Kvt8Jx/giphy.gif" alt="Snoop Dogg" style="width: 100%; max-width: 300px; border-radius: 15px; margin-top: 20px;">
+
+            <h2>Have an amazing birthday! 💜</h2>
+            <h4> And also... !</h4> <img src="" alt="6  7 ">
+            
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with 💜 and a little bit of code.
+    </div>
+
+
+</div>
+
+<script>
+    function reveal() {
+        document.getElementById("message").style.display = "block";
+        document.querySelector("button").textContent = "Surprise unlocked! 🎉";
+        document.querySelector("button").disabled = true;
+    }
+
+    function createStar() {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.textContent = "💜";
+
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.fontSize = (Math.random() * 20 + 10) + "px";
+        star.style.animationDuration = (Math.random() * 5 + 4) + "s";
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 10000);
+    }
+
+    setInterval(createStar, 400);
+</script>
+
+</body>
+</html>
